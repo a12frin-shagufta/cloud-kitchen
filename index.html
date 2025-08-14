@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rabiya's Kitchen | Cloud Kitchen Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f10;         /* charcoal */
+      --panel:#17181a;      /* card */
+      --acc:#ff7a1a;        /* orange */
+      --acc2:#f2c14e;       /* saffron */
+      --muted:#9aa0a6;      /* text muted */
+      --text:#f6f7f8;       /* text */
+      --ok:#20c997;         /* green */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#0e0e10, #141517 60%, #0e0e10);color:var(--text)}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,15,16,.7);backdrop-filter:blur(8px);border-bottom:1px solid #222}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
+    .brand .dot{width:10px;height:10px;border-radius:999px;background:var(--acc)}
+    .nav a{padding:10px 12px;border-radius:10px;color:#dfe1e6;text-decoration:none}
+    .nav a:hover{background:#1c1d20}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;padding:64px 0 24px;align-items:center}
+    .hero h1{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 10px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;background:#1b1c1f;border:1px solid #26272b;border-radius:999px;color:#e9eaee;font-size:12px}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:var(--acc);border:none;color:#111;font-weight:800;padding:12px 16px;border-radius:12px;cursor:pointer}
+    .btn.secondary{background:#1c1d20;color:#e9eaee;border:1px solid #2a2b2f}
+
+    /* sections */
+    section{scroll-margin-top:84px}
+    .section{padding:40px 0}
+    .section h2{font-size:clamp(22px,3.4vw,34px);margin:6px 0 18px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
+    .chip{padding:8px 12px;border-radius:999px;background:#1b1c1f;border:1px solid #2a2b2f;color:#cbd0d6;font-size:13px;cursor:pointer}
+    .chip.active{background:var(--acc);color:#111;border-color:var(--acc)}
+
+    /* grid cards */
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 6;background:var(--panel);border:1px solid #222; border-radius:16px;padding:16px}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .price{margin-left:auto;color:var(--acc2);font-weight:800}
+    .row{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px;border-radius:10px;background:#1c1d20;border:1px solid #24252a}
+    .dotI{width:6px;height:6px;border-radius:999px;background:var(--ok)}
+    .muted{color:var(--muted)}
+
+    /* specials/combos */
+    .combo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+    .pill{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;background:#1f2023;border:1px solid #2b2c31;border-radius:999px;font-size:12px}
+
+    /* contact */
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    form{display:grid;gap:12px}
+    input,textarea{background:#151619;border:1px solid #2a2b2f;color:#e9eaee;border-radius:10px;padding:12px;font:inherit}
+    textarea{min-height:120px}
+
+    /* footer */
+    footer{padding:36px 0;color:#cbd0d6;border-top:1px solid #1f2023}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid .card{grid-column:span 12}
+      .combo{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> The Rabiya's Kitchen</div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#combos">Combos</a>
+        <a href="#bulk">Bulk Plans</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container hero">
+    <div>
+      <span class="badge">Homestyle taste • Fresh • Party & Daily Meals</span>
+      <h1>Cloud Kitchen Menu – <span style="color:var(--acc)">Rabiya's</span> brings comfort food to your door.</h1>
+      <p class="muted">Choose from party starters, hearty veg & non‑veg combos, add‑ons, and weekly/monthly bulk meal plans. Fully customizable on request.</p>
+      <div class="cta">
+        <a class="btn" href="#menu">Browse Menu</a>
+        <a class="btn secondary" href="https://wa.me/919581321470?text=Hi%20Rabiya%2C%20I%20want%20to%20order" target="_blank">Order on WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <div style="aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid #222;background:url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1600&auto=format&fit=crop') center/cover"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <span class="pill">Fast Delivery</span>
+        <span class="pill">Freshly Cooked</span>
+        <span class="pill">Veg & Non‑Veg</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Party Menu / Starters / Kids / Add-ons -->
+  <section id="menu" class="section">
+    <div class="container">
+      <h2>Party Menu</h2>
+      <div class="tabs" id="menuTabs"></div>
+      <div class="grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Combos -->
+  <section id="combos" class="section" style="background:#101113;border-top:1px solid #1f2023;border-bottom:1px solid #1f2023">
+    <div class="container">
+      <h2>Main Course Combos & Group Packs</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Veg Combo <span class="price">₹240</span></h3>
+          <div class="row"><span class="dotI"></span> Paneer Butter Masala</div>
+          <div class="row"><span class="dotI"></span> Dal Tadka</div>
+          <div class="row"><span class="dotI"></span> Jeera Rice</div>
+          <div class="row"><span class="dotI"></span> 2 Roti (Plain)</div>
+          <div class="row"><span class="dotI"></span> Salad + Raita</div>
+          <div class="pill" style="margin-top:8px">Perfect for 1 person</div>
+        </div>
+        <div class="card">
+          <h3>Non‑Veg Combo <span class="price">₹330</span></h3>
+          <div class="row"><span class="dotI"></span> Chicken Curry</div>
+          <div class="row"><span class="dotI"></span> Bagara Rice</div>
+          <div class="row"><span class="dotI"></span> 2 Roti (Plain)</div>
+          <div class="row"><span class="dotI"></span> Salad + Raita</div>
+        </div>
+        <div class="card" style="grid-column:span 12">
+          <h3>Combo Packs for Groups</h3>
+          <div class="combo">
+            <div class="row" style="display:block">
+              <div style="display:flex;align-items:center;gap:8px"><strong>Mini Celebration (10 people)</strong><span class="price">₹2399</span></div>
+              <div class="muted" style="margin-top:6px">Veg only • Includes Paneer/Chicken option on request, Dal Tadka, Jeera Rice, Roti, Salad, Raita, Gulab Jamun (20 pcs), Paper plates & cutlery (10 sets)</div>
+            </div>
+            <div class="row" style="display:block">
+              <div style="display:flex;align-items:center;gap:8px"><strong>Birthday Delight (20 people)</strong><span class="price">₹5499</span></div>
+              <div class="muted" style="margin-top:6px">Veg + Non‑Veg • Butter Chicken/Chicken Curry, Paneer/Dal, Jeera Rice, Roti (40), Raita + Salad, Cold Drink (250ml × 20), Gulab Jamun (40), Disposable sets (20)</div>
+            </div>
+            <div class="row" style="display:block">
+              <div style="display:flex;align-items:center;gap:8px"><strong>Kids Party (15 people)</strong><span class="price">₹3299</span></div>
+              <div class="muted" style="margin-top:6px">Includes Starters + Pani Puri + Sweet + Juice • Veg Cutlet/Mini Samosa, Pani Puri (90 pcs), Veg Fried Rice, Gulab Jamun (30), Frooti/Cold Drink (15 × 250ml), Disposable Plates & Spoons</div>
+            </div>
+          </div>
+          <div class="pill" style="margin-top:10px">Customization & delivery available • Pre‑book 24 hrs in advance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk Meal Plans -->
+  <section id="bulk" class="section">
+    <div class="container">
+      <h2>Bulk Meal Plans (Weekly / Monthly)</h2>
+      <p class="muted">For 10 / 20 / 30 people • Includes food + packaging • Starts at ₹70 per plate</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Veg Weekly Sampler</h3>
+          <div class="row"><span class="dotI"></span> Lite Veg Thali • Dal + 2 Roti + Sabzi + Rice + Salad</div>
+          <div class="row"><span class="dotI"></span> Mix Veg Gravy + 2 Roti + Curd</div>
+          <div class="row"><span class="dotI"></span> Egg Bhurji (optional) + 2 Roti</div>
+          <div class="row"><span class="dotI"></span> Veg Pulao + Raita</div>
+          <div class="row"><span class="dotI"></span> Bagara Baingan + Rice + Curd</div>
+          <div class="pill">From ₹72–95 / meal (size & duration based)</div>
+        </div>
+        <div class="card">
+          <h3>Non‑Veg Weekly Sampler</h3>
+          <div class="row"><span class="dotI"></span> Egg Curry + Jeera Rice + Salad</div>
+          <div class="row"><span class="dotI"></span> Chicken Curry + Roti + Rice</div>
+          <div class="row"><span class="dotI"></span> Fish Masala + Rice</div>
+          <div class="row"><span class="dotI"></span> Chicken Biryani + Raita</div>
+          <div class="row"><span class="dotI"></span> Chicken Curry + Rice + Salad</div>
+          <div class="pill">From ₹100–110 / meal (size & duration based)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section" style="background:#101113;border-top:1px solid #1f2023">
+    <div class="container">
+      <h2>Contact & Booking</h2>
+      <div class="contact">
+        <form onsubmit="return sendWhatsApp(event)">
+          <input id="name" placeholder="Your Name" required />
+          <input id="phone" placeholder="Phone or Email" required />
+          <textarea id="msg" placeholder="Your order / enquiry (date, people, menu)"></textarea>
+          <button class="btn" type="submit">Send via WhatsApp</button>
+          <p class="muted">Prefer a direct call? <strong>+91 95813 21470</strong></p>
+        </form>
+        <div>
+          <div style="aspect-ratio:4/3;border-radius:18px;overflow:hidden;border:1px solid #222;background:url('https://images.unsplash.com/photo-1478147427282-58a87a120781?q=80&w=1600&auto=format&fit=crop') center/cover"></div>
+          <ul class="muted" style="list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px">
+            <li>Instagram: <a href="https://instagram.com/the_rabiya_s_kitchen" target="_blank">@the_rabiya_s_kitchen</a></li>
+            <li>Timings: 11:00 AM – 10:00 PM • All days</li>
+            <li>Service: Delivery & Takeaway • Party Catering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>© <span id="yr"></span> The Rabiya's Kitchen</div>
+      <div class="muted">Made with ❤️ • Homestyle. Fresh. Delicious.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Data from the images you shared ----
+    const MENU = {
+      Starters:[
+        {name:'Veg Cutlet (3 pcs)', price:30},
+        {name:'Paneer Tikka (6 pcs)', price:70},
+        {name:'Chicken Lollipop (4 pcs)', price:80},
+        {name:'Mini Samosa (2 pcs)', price:25},
+        {name:'Veg Spring Rolls (5 small pcs)', price:30},
+      ],
+      'Kids Special':[ {name:'Pani Puri (6 pcs)', price:30} ],
+      'Add‑ons':[ 
+        {name:'Gulab Jamun (2 pcs)', price:40},
+        {name:'Cold Drink (250ml)', price:20},
+        {name:'Veg Pulao (per plate)', price:130},
+        {name:'Chicken Biryani (full)', price:180},
+        {name:'Disposable plates + spoon set', price:20},
+      ],
+      'Daily Veg Meals':[ 
+        {name:'Lite Veg Thali • Dal + 2 Roti + Bhendi Fry + Rice + Salad', price:130},
+        {name:'Rajma Chawal + Salad', price:120},
+        {name:'Mix Veg + 2 Roti + Dahi', price:125},
+        {name:'Veg Pulao + Raita', price:99}
+      ],
+      'Daily Non‑Veg Meals':[ 
+        {name:'Egg Curry + Jeera Rice', price:140},
+        {name:'Chicken Curry + Roti + Rice', price:180},
+        {name:'Fish Masala + Rice', price:190},
+        {name:'Non‑Veg Thali (Chicken/Egg Curry + Rice + Sabzi + Fry + Sweet)', price:240},
+      ],
+    };
+
+    const tabs = Object.keys(MENU);
+    const menuTabs = document.getElementById('menuTabs');
+    const menuGrid = document.getElementById('menuGrid');
+    let active = tabs[0];
+
+    function renderTabs(){
+      menuTabs.innerHTML = '';
+      tabs.forEach(t=>{
+        const b=document.createElement('button');
+        b.className = 'chip'+(t===active?' active':'');
+        b.textContent=t;
+        b.onclick=()=>{active=t;renderTabs();renderGrid();};
+        menuTabs.appendChild(b);
+      })
+    }
+
+    function renderGrid(){
+      menuGrid.innerHTML='';
+      const items = MENU[active];
+      items.forEach(({name,price})=>{
+        const card=document.createElement('div');
+        card.className='card';
+        card.innerHTML = `
+          <div style="display:flex;gap:10px;align-items:center">
+            <h3 style="margin:0">${name}</h3>
+            <div class="price">₹${price}</div>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+      })
+    }
+
+    renderTabs();
+    renderGrid();
+
+    // year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // contact form -> WhatsApp
+    function sendWhatsApp(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('phone').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const text = encodeURIComponent(`Hi Rabiya,\nI'm ${name}.\nContact: ${contact}\n\nEnquiry/Order:\n${msg}`);
+      window.open(`https://wa.me/919581321470?text=${text}`,'_blank');
+      return false;
+    }
+    window.sendWhatsApp = sendWhatsApp;
+  </script>
+</body>
+</html>
